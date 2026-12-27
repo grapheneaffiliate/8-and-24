@@ -1,0 +1,32 @@
+{
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "title": "Why eight and twenty-four?",
+  "creators": [
+    {
+      "name": "McGirl, Timothy"
+    }
+  ],
+  "version": "1.0.0",
+  "publication_date": "2026-12-27",
+  "access_right": "open",
+  "license": "other-closed",
+  "description": "<p>For positive integers d and ℓ with ℓ ≤ ⌊d/24⌋ + 1, a theta phase condition and four families of modular coefficient identities have a simultaneous solution exactly when (d, ℓ) is (8, 1) or (24, 2). The proof uses the Ramanujan identities in every degree and an induction in steps of twelve in weight. We give exact witnesses for the two solutions and a direct inconsistency in dimension sixteen. This is an algebraic classification of the equations, with no assumption about the existence or structure of sphere packings.</p><p>The archive includes the paper, a Lean project with pinned external dependencies, and an independent checker for the rational witnesses and base determinants. This separate exposition of the algebraic theorem also found in the Cohn–Elkies classification archive gives a direct proof of the obstruction in dimension sixteen. It does not assert a new geometric classification.</p>",
+  "keywords": [
+    "modular forms",
+    "theta series",
+    "Eisenstein series",
+    "Ramanujan identities",
+    "exact arithmetic",
+    "Lean 4",
+    "formal proof"
+  ],
+  "notes": "AI-assisted preprint. No claim of external peer review or historical priority. All rights reserved in original material to the extent protected by law. See LICENSE and NOTICE for scope.",
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25682963",
+      "relation": "isDerivedFrom"
+    }
+  ],
+  "doi": "10.5281/zenodo.25690056"
+}

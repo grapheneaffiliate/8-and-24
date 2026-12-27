@@ -1,0 +1,42 @@
+{
+  "cff-version": "1.2.0",
+  "message": "Please cite the preprint and identify the version of the proof you used.",
+  "type": "software",
+  "title": "Why eight and twenty-four?",
+  "authors": [
+    {
+      "family-names": "McGirl",
+      "given-names": "Timothy"
+    }
+  ],
+  "version": "1.0.0",
+  "date-released": "2026-12-27",
+  "url": "https://doi.org/10.5281/zenodo.25690056",
+  "abstract": "For positive integers d and ℓ with ℓ ≤ ⌊d/24⌋ + 1, a theta phase condition and four families of modular coefficient identities have a simultaneous solution exactly when (d, ℓ) is (8, 1) or (24, 2). The proof uses the Ramanujan identities in every degree and an induction in steps of twelve in weight. We give exact witnesses for the two solutions and a direct inconsistency in dimension sixteen. This is an algebraic classification of the equations, with no assumption about the existence or structure of sphere packings.",
+  "keywords": [
+    "modular forms",
+    "theta series",
+    "Eisenstein series",
+    "Ramanujan identities",
+    "exact arithmetic",
+    "Lean 4",
+    "formal proof"
+  ],
+  "preferred-citation": {
+    "type": "unpublished",
+    "title": "Why eight and twenty-four?",
+    "authors": [
+      {
+        "family-names": "McGirl",
+        "given-names": "Timothy"
+      }
+    ],
+    "year": 2026,
+    "url": "https://doi.org/10.5281/zenodo.25690056",
+    "doi": "10.5281/zenodo.25690056",
+    "version": "1.0.0",
+    "date-released": "2026-12-27",
+    "notes": "AI-assisted preprint with a formal proof in Lean 4."
+  },
+  "doi": "10.5281/zenodo.25690056"
+}

@@ -1,0 +1,12 @@
+import Sharpness.Cutoff
+open Sharpness Sharpness.JetRank
+
+example : Compatible 16 := compatible8
+example : ThetaPhase.Orbit 8 1 (-5) := ThetaPhase.orbit_eight
+example : ThetaPhase.Orbit 24 1 (-63) := ThetaPhase.orbit_twenty_four
+example : 11 * (43 : ℤ) * e2 43 = mul e2 e2 43 - e4 43 := (ramAll 43).1
+example : (mono 0 1 0 1).1 = 241 := by decide +kernel
+example : (mono 0 0 1 1).1 = -503 := by decide +kernel
+example : ∃ X Y P : Vector, Y 0 = 1 ∧ FourRows 12 1 X Y P := compatible24
+example : ((∃ u v, ThetaPhase.Orbit 16 u v) ∧ ∃ X Y P : Vector, Y 0 = 1 ∧ FourRows (16/2) 1 X Y P) ↔
+    (16=8 ∧ 1=1) ∨ (16=16 ∧ 1=1) := dimension_and_cutoff 16 1 (by decide) (by decide) (by decide)

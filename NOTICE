@@ -1,0 +1,13 @@
+Why eight and twenty-four?
+Timothy McGirl · 27 December 2026
+
+This is an AI-assisted preprint. Timothy McGirl is the named author. The project used AI assistance in mathematical development, formalization, proof review and exposition. Codex prepared the standalone Lean verification and exact arithmetic checks. This proof uses Mathlib's formalizations of modular forms and the Ramanujan identities.
+
+The external Lean, Lake and Mathlib dependencies are obtained separately
+under their respective licenses. Their authors do not endorse this work.
+
+Provenance
+The eighteen Lean modules were extracted without changes from the
+original Why824 formalization. The classification archive at
+https://doi.org/10.5281/zenodo.25682963 also contains this argument.
+This edition gives it an independent statement and verification path.

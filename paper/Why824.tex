@@ -1,0 +1,184 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,booktabs,tabularx,enumitem,xcolor,fancyhdr}
+\usepackage[margin=0.94in,top=0.98in,bottom=0.96in,headheight=15pt]{geometry}
+\definecolor{ink}{HTML}{133953}
+\definecolor{teal}{HTML}{006B64}
+\definecolor{muted}{HTML}{465F70}
+\definecolor{pale}{HTML}{EBF5F4}
+\usepackage{hyperref}
+\hypersetup{pdfauthor={Timothy McGirl},pdftitle={Why eight and twenty-four?},colorlinks=true,urlcolor=teal,linkcolor=ink}
+\pdftrailerid{}
+\pdfinfoomitdate=1
+\pdfsuppressptexinfo=15
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{muted}MODULAR FORMS\enspace /\enspace LEAN 4}
+\fancyhead[R]{\sffamily\small\color{muted}Timothy McGirl\enspace $\cdot$ \enspace 27 December 2026}
+\fancyfoot[L]{\small\color{muted}\sffamily\href{https://doi.org/10.5281/zenodo.25690056}{10.5281/zenodo.25690056}\enspace $\cdot$ \enspace Preprint 1.0.0}
+\fancyfoot[R]{\small\color{ink}\sffamily\thepage\ of 4}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt}
+\setlength\emergencystretch{1em}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\newcommand{\head}[1]{\par\medskip{\sffamily\bfseries\large\color{ink}#1}\par\nobreak}
+\newcommand{\titleline}[1]{{\sffamily\bfseries\LARGE\color{ink}#1}\par}
+\newcommand{\panel}[1]{\par\begingroup\setlength\fboxsep{9pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\src}[1]{\texttt{\small #1}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\CC}{\mathbb C}
+\raggedbottom
+\begin{document}
+\titleline{Why eight and twenty-four?}
+{\sffamily\large Timothy McGirl\par}
+\smallskip
+A nonzero theta phase is possible in every dimension divisible by eight. Four families of modular equations distinguish two of these dimensions and even determine the length of the coefficient lists. We determine when simultaneous solutions exist over the complex numbers.
+
+\panel{\textbf{\color{teal}Theorem.}
+Let $d,\ell$ be positive integers with $\ell\le \lfloor d/24\rfloor+1$.
+The two tests below admit simultaneous solutions exactly when
+\[
+                   (d,\ell)=(8,1) \quad\text{or}\quad (d,\ell)=(24,2).
+\]
+The statement is algebraic. It assumes no packing, lattice or Fourier optimizer.}
+
+\head{1\enspace The theta phase}
+Seek complex $u\ne0$ and $v$ satisfying both
+\[
+v=(1-i)^{d/2}u,\qquad u=((1-i)/2)^{d/2}v .
+\]
+The powers use the principal logarithm. Both bases have argument $-\pi/4$ and their moduli multiply to one. The product of the multipliers is $e^{-\pi i d/4}$. It must equal one, which is equivalent to $8\mid d$. Conversely, when $8\mid d$, take $u=1$ and use the first equation to define $v$.
+
+\head{2\enspace The four modular identities}
+Set $k=\lfloor d/2\rfloor$. For integer $w$ let $M_w$ consist of all $E_4^bE_6^c$ with $b,c\in\NN$ and $4b+6c=w$, allowing zero exponents. With $\sigma_s(n)=\sum_{j\mid n,\,j>0}j^s$ set
+\[
+ E_j=1+\lambda_j\sum_{n\ge1}\sigma_{j-1}(n)q^n,\qquad
+ (\lambda_2,\lambda_4,\lambda_6)=(-24,240,-504).
+\]
+For $g=\sum g_n q^n$ and a sequence $Z$ put
+\[
+  \pair{g}{Z}=\sum_{n=0}^{\ell-1}g_nZ_n,\quad
+  \pair{g}{Z}_+=\sum_{n=0}^{\ell}g_nZ_n,\quad (NZ)_n=nZ_n .
+\]
+Seek complex lists $X,Y,P$ with $Y_0=1$. Use $\ell$ entries for $X,Y$ and $\ell+1$ for $P$. Test the first two identities on every $g\in M_k$, the third on every $b,b'\in M_{k+2}$ and the fourth on every $a\in M_{k-2}$. An empty family imposes no restrictions.
+\begin{align}
+ \pair g{X-Y}&=0,\\
+ 2\pair g{NP}_+ + k\pair gY&=0,\\
+ \pair{b-b'}P_+&=0,\\
+ \pair a{N^2P}_+ +(k-1)\pair a{NY}+\tfrac{(k-1)(k-2)}{24}\pair{E_2a}{X-Y}&=0.
+\end{align}
+
+\newpage
+\titleline{Reducing four rows to one functional}
+Assume the phase test holds. Now $k=d/2$ is a positive multiple of four, and $1\le\ell\le L(k)=\lfloor k/12\rfloor+1$.
+
+\head{3\enspace The value lists coincide}
+Write $\Delta=(E_4^3-E_6^2)/1728$. Its expansion begins $q+O(q^2)$ by the first coefficients above. For each $0\le j<\ell$ the polynomial
+\[
+                  \Delta^j E_4^{(k-12j)/4}
+\]
+is a linear combination of elements of $M_k$. Its coefficients below $q^j$ vanish and its coefficient at $q^j$ is one. Apply (1) first at $j=\ell-1$, then in decreasing order. At each step the terms above index $j$ already vanish, so $X_j=Y_j$.
+
+All monomials in $M_{k+2}$ have constant coefficient one. This set contains $E_4^{(k-4)/4}E_6$. By (3) their pairings with $P$ have a common value. Subtract that value from $P_0$. This leaves (1)--(4) unchanged and gives $\pair bP_+=0$ for every $b\in M_{k+2}$.
+
+\head{4\enspace A triangular change of equations}
+Use a formal polynomial algebra in $E_2,E_4,E_6$, with weights $2,4,6$. Write $\partial=\partial/\partial E_2$ before evaluating in $q$-series. The derivation $D=q\,d/dq$ is implemented on generators by the Ramanujan identities
+\[
+ 12DE_2=E_2^2-E_4,\qquad
+ 12DE_4=4(E_2E_4-E_6),\qquad
+ 12DE_6=6(E_2E_6-E_4^2).
+\]
+These identities hold in every degree. The commutator $12(\partial D-D\partial)$ is a derivation that multiplies each generator by its weight. The product rule therefore makes it multiplication by $w$ on homogeneous polynomials of weight $w$.
+
+For weight $k+2$ and $E_2$-degree at most two, define
+\[
+          J(Q)=\pair QP_++6\pair{\partial Q}{Y}.
+\]
+Since $\partial g=\partial a=0$, we have $\partial Dg=kg/12$ and
+$\partial D^2a=(k-1)Da/6$. Thus $2J(Dg)$ equals the left side of (2), and $J(D^2a)$ equals that of (4) after $X=Y$.
+
+The polynomials $b,Dg,D^2a$ span the prescribed space. In order of increasing $E_2$-degree their highest terms are
+\[
+             b,\qquad \tfrac{k}{12} E_2g,\qquad
+                   \tfrac{(k-2)(k-1)}{144}E_2^2 a .
+\]
+The displayed coefficients are nonzero for $k\ge4$. Subtracting these terms in reverse order eliminates every degree. Hence the adjusted equations are equivalent to $J=0$. In the converse direction take $X=Y$ and apply $J$ to these same three families.
+\newpage
+\titleline{The rank argument for all weights}
+
+\head{5\enspace A finite starting calculation}
+For a length $s$ define the coefficient vector of a polynomial $Q$ by
+\[
+ T_s(Q)=\big(Q_0,\ldots,Q_s,\;(\partial Q)_0,\ldots,(\partial Q)_{s-1}\big).
+\]
+Its dot product with $(P_0,\ldots,P_s,Y_0,\ldots,Y_{s-1})$ after multiplying the last $s$ columns by six is $J(Q)$. Full column rank of the scaled matrix forces all these unknowns to vanish, contradicting $Y_0=1$.
+
+Here are four initial minors. Index rows by $E_2^a E_4^b E_6^c$ of weight $k+2$, with $0\le a\le2$. Order by increasing $a$, then increasing $b$, and take the first $2s+1$ rows and all the scaled columns in the order above.
+\begin{center}
+\begin{tabular}{@{}rrrl@{}}
+\toprule
+$k$ & $s$ & Columns & Determinant\\
+\midrule
+8  & 1 & 3 & $10368$\\
+16 & 2 & 5 & $-55725627801600$\\
+24 & 3 & 7 & $146075456736230676095198822400$\\
+12 & 1 & 3 & $-10368$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each entry is obtained by multiplying the series on page one through $q^s$. The derivative of a monomial contributes $aE_2^{a-1}E_4^bE_6^c$ if $a>0$ and zero otherwise. The included integer checker expands the determinants along the first row recursively. Lean uses explicit integer combinations to produce pivots in each of these cases.
+
+\head{6\enspace Adding twelve to the weight}
+Suppose full rank holds at $k$ and $s=L(k)$. Multiplying by $\Delta$ raises the target weight by twelve. Both the value list and the partial derivative list are multiplied by the same series since $\partial\Delta=0$. Multiplication by $q+O(q^2)$ sends each truncated list bijectively onto the lists one entry longer with zero constant term. Indeed, after removing the initial zero the triangular matrix has every diagonal entry one. The lifted rows therefore span the subspace where both constant terms vanish.
+
+Put $K=k+12$. The two further polynomials
+\[
+       E_6 E_4^{(K-4)/4}, \qquad E_2 E_4^{K/4}
+\]
+have weight $K+2$. Their unscaled constant pairs are $(1,0)$ and $(1,1)$. These are independent, so the rows span the full space at length $L(K)=L(k)+1$.
+
+Every positive multiple of four except 4 and 12 is one of $8+12t,16+12t,24+12t$ for an integer $t\ge0$. The first three determinants and this induction exclude all these weights at maximal length. A shorter solution would extend to that length by appending zeros to both lists, so it is excluded too. At $k=12$ the last determinant excludes length one. This leaves only $(k,\ell)=(4,1),(12,2)$.
+
+\newpage
+\titleline{Attainment and verification}
+\head{7\enspace The two witnesses}
+The following lists use index zero as the first entry. Set $u=1$, and use the same list for $X$ and $Y$.
+\begin{center}
+\begin{tabular}{@{}ccccr@{}}
+\toprule
+$d$&$\ell$&$v$&$X=Y$&$P$\\
+\midrule
+8&1&$-4$&$(1)$&$(-21/5,-1/120)$\\[3pt]
+24&2&$-64$&$(1,1/156)$&$(-3587/910,-107/2730,-1/65520)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $k=4$ the two test monomials for $J$ are $E_6$ and $E_2E_4$. Substitution gives $-21/5+504/120=0$ and $-21/5-216/120+6=0$.
+For $k=12$ the monomials are $E_4^2 E_6$, $E_2 E_6^2$, $E_2 E_4^3$ and $E_2^2E_4 E_6$. Their scaled rows give the following identity.
+\[
+ \begin{pmatrix}
+ 1&-24&-196632&0&0\\
+ 1&-1032&244872&6&-6048\\
+ 1&696&161928&6&4320\\
+ 1&-312&-122328&12&-3456
+ \end{pmatrix}
+ \begin{pmatrix}-258264\\-2568\\-1\\65520\\420\end{pmatrix}
+ =0 .
+\]
+The column equals $65520(P_0,P_1,P_2,Y_0,Y_1)^\top$. The phase equations hold by direct powers. This proves the converse and completes the classification. \hfill$\square$
+
+\head{8\enspace A direct obstruction in dimension sixteen}
+Dimension 16 passes the phase test. Then $k=8,\ell=1$ and (1) forces $X_0=Y_0=1$. The coefficients of $q$ in $E_4^2$ and $E_6$ are $480$ and $-504$. Equations (2) and (4) give
+\[
+                 960P_1+8=0,\qquad -504P_1=0 .
+\]
+One requires $P_1=-1/120$, the other $P_1=0$. Lean proves the contradiction directly in \src{conflict16}.
+
+\head{9\enspace Proof record and scope}
+The formal theorem is \src{Sharpness.JetRank.dimension\_and\_cutoff} in \src{Lean/Sharpness/Cutoff.lean}. The development uses Mathlib's Ramanujan formulas. The induction is formalized using leading coefficients. The determinant calculation and the commutator calculation provide separate checks of the written argument.
+
+\panel{\textbf{\color{teal}Replay.} In the extracted source directory run \src{python3 -IBS verify.py}. The run checks the source inventory, rational witnesses, Lean declarations, axiom reports, kernel replay, altered cases and PDF reproduction.}
+
+{\small This AI-assisted preprint develops the algebraic result also present in the archive accompanying Timothy McGirl, \emph{Sharpness of the Cohn--Elkies bound in dimensions at least three} (2026), \href{https://doi.org/10.5281/zenodo.25682963}{doi:10.5281/zenodo.25682963}. That paper addresses actual packings. No geometric inference from a solution of these equations is assumed here.\par}
+\end{document}
